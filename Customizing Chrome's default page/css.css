@@ -1,0 +1,459 @@
+* {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;}
+
+body {
+  display: flex; 
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100vh;
+  background: #000000;
+  overflow: hidden;
+}
+.glowing {
+  position: relative;
+  animation: colorChange 5s linear infinite;
+}
+
+.glowing:nth-child(even) {
+  transform-origin: left;
+}
+
+@keyframes colorChange {
+  0% {
+    filter: hue-rotate(0deg);
+    transform: rotate(0deg);
+  }
+  100% {
+    filter: hue-rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+
+.glowing span {
+  position: absolute;
+  top: calc(80px * var(--i));
+  left: calc(80px * var(--i));
+  bottom: calc(80px * var(--i));
+  right: calc(80px * var(--i));
+}
+
+.glowing span::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -8px;
+  width: 15px;
+  height: 15px;
+  background: #f00;
+  border-radius: 50%;
+}
+
+.glowing span:nth-child(3n + 1)::before {
+  background: rgba(134,255,0,1);
+  box-shadow: 0 0 20px rgba(134,255,0,1),
+    0 0 40px rgba(134,255,0,1),
+    0 0 60px rgba(134,255,0,1),
+    0 0 80px rgba(134,255,0,1),
+    0 0 0 8px rgba(134,255,0,.1);
+}
+
+.glowing span:nth-child(3n + 2)::before {
+  background: rgba(255,214,0,1);
+  box-shadow: 0 0 20px rgba(255,214,0,1),
+    0 0 40px rgba(255,214,0,1),
+    0 0 60px rgba(255,214,0,1),
+    0 0 80px rgba(255,214,0,1),
+    0 0 0 8px rgba(255,214,0,.1);
+}
+
+.glowing span:nth-child(3n + 3)::before {
+  background: rgba(0,226,255,1);
+  box-shadow: 0 0 20px rgba(0,226,255,1),
+    0 0 40px rgba(0,226,255,1),
+    0 0 60px rgba(0,226,255,1),
+    0 0 80px rgba(0,226,255,1),
+    0 0 0 8px rgba(0,226,255,.1);
+}
+
+.glowing span:nth-child(3n + 1) {
+  animation: animate 10s alternate infinite;
+}
+
+.glowing span:nth-child(3n + 2) {
+  animation: animate-reverse 3s alternate infinite;
+}
+
+.glowing span:nth-child(3n + 3) {
+  animation: animate 8s alternate infinite; 
+}
+
+@keyframes animate {
+  0% {
+    transform: rotate(180deg);
+  }
+  50% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes animate-reverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  
+  50% {
+    transform: rotate(180deg);
+  }
+  
+  100% {
+    transform: rotate(0deg);
+  }
+}
+#main {
+  height: 100%;
+}
+
+#content {
+  padding: 5rem;
+}
+
+#links-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 6.75rem;
+}
+
+#links-container > a {
+  color: #4deeea;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+#links-container > a:is(:hover, :focus) {
+  text-decoration: underline; 
+}
+
+#header-container {
+  width: 100%;
+  position: relative;
+  margin-top: -10px;
+  align-items: center;
+}
+.img {
+  border-radius: 50%;
+border-color: #eec900;  
+}
+
+#logo {
+  display: flex;
+  width: 100%; 
+  border-radius: 0.5rem;
+  border-bottom-left-radius: 0.2rem;
+  border-bottom-right-radius: 0.2rem;
+  
+}
+
+#user-menu-button {
+  height: 47%;
+  position: absolute;
+  right: 0rem;
+  bottom: 0rem;
+  background-color: transparent;
+  margin-right: 3.52%;
+  margin-bottom: 2.70%;
+  padding: 0rem;
+  border: none;
+  border-radius: 100%;
+  
+}
+
+#user-menu-button > img {
+  display: flex;
+  height: 100%;
+  border-radius: inherit;
+}
+
+#search-container {
+  display: flex;
+  gap: 0.2rem;
+  margin-bottom: 4.2rem;  
+}
+
+#search-input-container > input,
+#search-container > button {
+  background-color: rgb(255 255 255 / 10%);
+  color: rgb(255 255 255 / 80%);
+  font-size: 1rem;
+  border: none;
+}
+
+#search-input-container:has(input:focus),
+#search-container > button:focus {
+  background-color: rgb(255 255 255 / 16%);
+}
+
+#search-container > button {
+  width: 3.5rem;
+  border-radius: 0.2rem;
+  cursor: pointer;
+}
+
+#search-container > #image-button {  
+  border-bottom-right-radius: 0.5rem;
+}
+
+#search-input-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: rgb(255 255 255 / 10%);
+  padding-left: 1rem;
+  padding-right: 40rem;
+
+  border-radius: 0.2rem;
+  border-bottom-left-radius: 0.5rem;
+}
+
+#search-input-container > img {
+  height: 2.5rem;
+}
+
+#search-input-container > input {
+  width: 100%;
+  height: 2.25rem;
+  background-color: transparent;
+  padding: 1rem;  
+  padding-left: 0rem;
+}
+
+
+
+.social-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 42px;
+
+}
+.social-button {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  outline: none;
+  width: 60px;
+  height: 60px;
+  text-decoration: none;
+  border-radius: 100%;
+  background: #fff;
+  text-align: center;
+}
+.social-button::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  display: block;
+  width: 0;
+  height: 0;
+  border-radius: 100%;
+  transition: 0.3s;
+}
+.social-button:focus, .social-button:hover {
+  color: #fff;
+}
+.social-button:focus::after, .social-button:hover::after {
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  margin-left: calc(-50% - 1px);
+}
+.social-button i, .social-button svg {
+  position: relative;
+  z-index: 1;
+  transition: 0.3s;
+}
+.social-button i {
+  font-size: 30px;
+}
+.social-button svg {
+  height: 40%;
+  width: 40%;
+}
+.social-button--instagram {
+  color: #3f729b; /* adjust the color to match your design */
+  background-color: white;
+  border: none;
+  padding: 0;
+  margin: 0 5px;
+  font-size: 24px; /* adjust the font size to match the other icons */
+}
+.social-button--youtube {
+  color: #ff0000; /* adjust the color to match your design */
+  background-color: white;
+  border: none;
+  padding: 0;
+  margin: 0 5px;
+  font-size: 24px; /* adjust the font size to match the other icons */
+}
+.social-button--mail {
+  color: #0072c6;
+}
+.social-button--mail::after {
+  background: #0072c6;
+}
+.social-button--facebook {
+  color: #3b5999;
+}
+.social-button--facebook::after {
+  background: #3b5999;
+}
+.social-button--youtube {
+  color: #ff0000;
+}
+.social-button--youtube::after {
+  background: #ff0000;
+}
+.social-button--linkedin {
+  color: #0077b5;
+}
+.social-button--linkedin::after {
+  background: #0077b5;
+}
+.social-button--github {
+  color: #6e5494;
+}
+.social-button--github::after {
+  background: #6e5494;
+}
+.social-button--codepen {
+  color: #212121;
+}
+.social-button--codepen::after {
+  background: #212121;
+}
+.social-button--steam {
+  color: #7da10e;
+}
+.social-button--steam::after {
+  background: #7da10e;
+}
+.social-button--snapchat {
+  color: #eec900;
+}
+.social-button--snapchat::after {
+  background: #eec900;
+}
+.social-button--twitter {
+  color: #55acee;
+}
+.social-button--twitter::after {
+  background: #55acee;
+}
+.social-button--instagram {
+  color: #e4405f;
+}
+.social-button--instagram::after {
+  background: #e4405f;
+}
+.social-button--npmjs {
+  color: #c12127;
+}
+.social-button--npmjs::after {
+  background: #c12127;
+}
+
+
+#apps-container {
+  display: grid;
+  gap: 0.2rem;
+  grid-template-columns: repeat(2, 50%);  
+  margin: 3rem 0rem;
+}
+
+#apps-container > a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: rgb(255 255 255 / 10%);
+  padding: 1rem 0.75rem;
+  border-radius: 0.2rem;
+  text-decoration: none;
+}
+
+#apps-container > a > i {
+  height: 2rem; 
+  width: 2rem; 
+  flex-shrink: 0;
+  font-size: 1.5rem;
+  line-height: 2rem; 
+  text-align: center;
+}
+
+#apps-container > a > .label {
+  width: calc(100% - 2.5rem);
+  display: flex;
+  flex-direction: column;
+  align-self: flex-start;
+  overflow: hidden;
+}
+
+#apps-container > a > .label > :is(.name, .url) {
+  width: 100%;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+#apps-container > a > .label > .name {
+  font-size: 0.8rem;
+}
+
+#apps-container > a > .label > .url {
+  font-size: 0.7rem;
+  color: rgb(255 255 255 / 50%);
+}
+
+#apps-container > a:is(:hover, :focus) {
+  background-color: rgb(255 255 255 / 16%);
+}
+
+#apps-container > a:first-child {
+  color: rgb(128, 134, 128);
+
+  border-top-left-radius: 0.5rem;
+}
+
+#apps-container > a:nth-child(2) {  
+  color: rgb(255, 0, 0);
+  border-top-right-radius: 0.5rem;
+}
+
+#apps-container > a:nth-child(3) {  
+  color: rgb(28, 204, 91);
+}
+
+#apps-container > a:nth-child(4) {  
+  color: rgb(255, 255, 255);
+}
+
+#apps-container > a:nth-child(5) {  
+  color: rgb(255, 253, 253);
+}
+
+#apps-container > a:nth-child(7) {  
+  color: rgb(186, 57, 57);
+
+  border-bottom-left-radius: 0.5rem;
+}
+
+#apps-container > a:last-child {
+  color: rgb(15, 118, 14);
+  border-bottom-right-radius: 0.5rem; 
+}
